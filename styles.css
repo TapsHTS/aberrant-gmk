@@ -1,0 +1,97 @@
+/* GMK Aberrant Counter - Styles */
+
+#gmk-aberrant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: default;
+  padding: 0 8px;
+  height: 100%;
+  color: #fff;
+  font-size: 13px;
+  font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  transition: opacity 0.2s;
+}
+
+#gmk-aberrant-btn:hover {
+  opacity: 0.85;
+}
+
+#gmk-aberrant-btn .gmk-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+#gmk-aberrant-btn .gmk-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+#gmk-aberrant-btn .gmk-count {
+  font-size: 15px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              color 0.15s ease;
+}
+
+#gmk-aberrant-btn .gmk-count.bump {
+  transform: scale(1.5);
+  color: #ff4e45;
+}
+
+/* Tooltip */
+#gmk-aberrant-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(28, 28, 28, 0.9);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+#gmk-aberrant-btn:hover::after {
+  opacity: 1;
+}
+
+/* Status dot */
+#gmk-aberrant-btn .gmk-status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.3s;
+}
+
+#gmk-aberrant-btn .gmk-status.active {
+  background: #4caf50;
+  box-shadow: 0 0 4px #4caf50;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+#gmk-aberrant-btn .gmk-status.error {
+  background: #f44336;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

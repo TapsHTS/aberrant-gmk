@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#ff0000';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.18);
+  ctx.fill();
+
+  // Emoji-style shock face
+  ctx.font = `${s * 0.65}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🤯', s/2, s/2);
+}
+
+['c16','c48','c128'].forEach(id => {
+  drawIcon(document.getElementById(id));
+  const link = document.createElement('a');
+  link.download = id.replace('c','icon') + '.png';
+  link.href = document.getElementById(id).toDataURL('image/png');
+  link.textContent = 'Download ' + link.download;
+  document.body.appendChild(link);
+  document.body.appendChild(document.createElement('br'));
+});
+</script>
+</body>
+</html>
